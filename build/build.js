@@ -11,7 +11,7 @@ fs.rmSync(OUT,{recursive:true,force:true}); fs.mkdirSync(OUT,{recursive:true});
 const css=(fs.readFileSync(path.join(A,'site.base.css'),'utf8')+'\n'+fs.readFileSync(path.join(A,'site.extra.css'),'utf8')+'\n'+fs.readFileSync(path.join(A,'site.more.css'),'utf8'))
   .replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s*\n\s*/g,'\n').replace(/\s*([{};,>])\s*/g,'$1').replace(/;}/g,'}').trim();
 const MARK='/* ---------- Lenis smooth scroll';
-const base=fs.readFileSync(path.join(A,'site.js'),'utf8'), feat=fs.readFileSync(path.join(A,'features.js'),'utf8')+'\n'+fs.readFileSync(path.join(A,'eggs.js'),'utf8');
+const base=fs.readFileSync(path.join(A,'site.js'),'utf8'), feat=fs.readFileSync(path.join(A,'features.js'),'utf8')+'\n'+fs.readFileSync(path.join(A,'eggs.js'),'utf8')+'\n'+fs.readFileSync(path.join(A,'lang.js'),'utf8');
 const at=base.indexOf(MARK); if(at<0) throw new Error('site.js marker missing');
 const js=base.slice(0,at)+feat+'\n'+base.slice(at);
 const adminJs=fs.readFileSync(path.join(A,'admin.js'),'utf8');
@@ -26,6 +26,9 @@ POSTS.forEach((p,i)=>pages.push(P2.blogPost(p,i,v)));
 const landingFiles=fs.readdirSync(SRC).filter(f=>f.endsWith('.html')&&!['index.html','information-security-policy.html'].includes(f)).sort();
 landingFiles.forEach(f=>pages.push(P.landing(f,v)));
 LOCATIONS.forEach(l=>pages.push(P2.locationPage(l,v)));
+const IN=require('./india'), I18=require('./i18n');
+IN.all(v).forEach(pg=>pages.push(pg));
+I18.pages(v).forEach(pg=>pages.push(pg));
 
 const seen=new Set();
 pages.forEach(pg=>{
@@ -78,6 +81,12 @@ ${POSTS.map(p=>'- '+p.title+': '+SITE.url+'/blog/'+p.slug).join('\n')}
 
 ## Local and industry pages
 ${landingFiles.map(f=>'- '+SITE.url+'/'+f.replace('.html','')).concat(LOCATIONS.map(l=>'- '+SITE.url+'/'+l.slug)).join('\n')}
+
+## India-wide pages
+${IN.all(v).map(pg=>'- '+SITE.url+pg.path).join('\n')}
+
+## Regional-language pages
+${I18.pages(v).map(pg=>'- '+SITE.url+pg.path).join('\n')}
 
 ## Policies
 - Information Security Policy: ${SITE.url}/information-security-policy

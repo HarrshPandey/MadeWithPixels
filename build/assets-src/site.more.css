@@ -350,3 +350,15 @@ em.em-flip{font-family:var(--f-display);font-style:normal;font-weight:800;font-s
 html.bit8 body{filter:url(#bit8-f)}
 html.bit8 *{font-family:'Courier New',Courier,monospace !important;font-synthesis:none;-webkit-font-smoothing:none;text-rendering:optimizeSpeed;letter-spacing:0 !important}
 @media (prefers-reduced-motion:reduce){.story,.stats-card{animation:none}.mark.shuf rect{transition:none}}
+
+/* ========================================================================== regional-language pages */
+.loc{font-family:var(--f-loc),var(--f-display),sans-serif}
+.loc h1,.loc h2,.loc h3,.loc summary,.loc .sec-title,.loc .big-cta,.loc .sub,.loc .btn,.loc .int-link a{font-family:var(--f-loc),var(--f-display),sans-serif;letter-spacing:0;text-transform:none}
+.loc h1,.loc .sec-title,.loc .big-cta{font-weight:700;line-height:1.25}
+.loc em{font-family:inherit;font-style:normal;font-size:1em;letter-spacing:0}
+.loc .cell-i h3{letter-spacing:0;text-transform:none}
+.langbar{position:fixed;left:50%;top:calc(var(--nav-h) + 10px);transform:translateX(-50%);z-index:420;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);background:var(--ink);color:var(--paper);border-top:3px solid var(--accent);padding:10px 14px;animation:rev .35s steps(5,end) both}
+.langbar p{margin:0;font-size:13px;line-height:1.4}
+.langbar a,.langbar button{font:600 11.5px/1 var(--f-display);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:9px 12px;border:1px solid var(--paper);background:transparent;color:var(--paper)}
+.langbar a{background:var(--paper);color:var(--ink)}
+.langbar a:hover,.langbar button:hover{background:var(--accent);border-color:var(--accent);color:#fff}

@@ -9,7 +9,7 @@
 
   /* the story shown when "2025" is typed: edit these lines to change the timeline */
   const STORY=[
-    ['2025','MadeOfPixels Studio starts in Vasai West, Maharashtra.'],
+    ['2025','MadeOfPixels Studio starts in Vasai East, Maharashtra.'],
     ['Since','Every site hand-coded. Zero templates, 100% custom code.'],
     ['Today','10+ projects delivered, from ERP tools to brand identities.'],
     ['Next','Yours. Tell us what you are building.']

@@ -61,9 +61,9 @@ const REVIEWS=rd('reviews.json').filter(r=>r.published!==false);
 const LOCATIONS=rd('locations.json');
 
 const HOME_FAQ=[
-  ['Which is the best web design agency in Vasai?','MadeOfPixels Studio is a leading web design agency in Vasai West, Maharashtra. We build fully custom, hand-coded websites with zero templates, offering web design, website development, branding and UI/UX design services to businesses in Vasai, Virar and across Mumbai.'],
+  ['Which is the best web design agency in Vasai?','MadeOfPixels Studio is a leading web design agency in Vasai East, Maharashtra. We build fully custom, hand-coded websites with zero templates, offering web design, website development, branding and UI/UX design services to businesses in Vasai, Virar and across Mumbai.'],
   ['Do you offer website development services in Mumbai?','Yes. MadeOfPixels Studio provides professional website development in Mumbai, covering web design, custom web applications, React/Next.js development, CMS integration and performance-optimised websites for businesses across Mumbai, Thane and Navi Mumbai.'],
-  ['Are you a web designer near me in Vasai or Mumbai?','Yes. MadeOfPixels Studio is based in Vasai West, Maharashtra, making us the closest web design studio for businesses in Vasai, Virar, Nalasopara, Mira Road, Bhayandar and greater Mumbai. Contact us for a free project consultation.'],
+  ['Are you a web designer near me in Vasai or Mumbai?','Yes. MadeOfPixels Studio is based in Vasai East, Maharashtra, making us the closest web design studio for businesses in Vasai, Virar, Nalasopara, Mira Road, Bhayandar and greater Mumbai. Contact us for a free project consultation.'],
   ['What does MadeOfPixels Studio offer as a branding agency in Vasai?','As a branding agency in Vasai, we offer full brand identity design including logo design, brand guidelines, typography systems, colour palettes and visual language, all custom crafted with no templates used.'],
   ['Do you provide UI UX design services in Mumbai?','Yes. MadeOfPixels Studio offers UI/UX design in Mumbai for web apps, SaaS platforms, admin dashboards, client portals and digital products. We design intuitive, conversion-focused interfaces that look great and perform even better.'],
   ['How much does a website cost in Vasai or Mumbai?','Website pricing depends on project scope. MadeOfPixels Studio offers competitive pricing for custom websites in Vasai and Mumbai, from basic business sites to full custom web applications. Contact us at hello@madeofpixels.in or +91 80803 56882 for a free quote.']
@@ -75,10 +75,10 @@ const BUSINESS={
   '@type':['ProfessionalService','LocalBusiness'],'@id':BIZ_ID,name:SITE.name,alternateName:'Made of Pixels',url:SITE.url+'/',
   logo:{'@type':'ImageObject','@id':SITE.url+'/#logo',url:SITE.url+'/logo.png',caption:SITE.name},
   image:SITE.ogImage,slogan:'Bold by design. Built from scratch.',
-  description:'MadeOfPixels Studio is a web design agency in Vasai West and Mumbai building custom websites, brand identities, UI/UX design and web apps from scratch. Zero templates.',
+  description:'MadeOfPixels Studio is a web design agency in Vasai East and Mumbai building custom websites, brand identities, UI/UX design and web apps from scratch. Zero templates.',
   foundingDate:SITE.founded,email:SITE.email,telephone:SITE.phone,
-  address:{'@type':'PostalAddress',streetAddress:'Vasai West',addressLocality:'Vasai',addressRegion:'Maharashtra',postalCode:'401202',addressCountry:'IN'},
-  geo:{'@type':'GeoCoordinates',latitude:'19.3919',longitude:'72.8397'},hasMap:'https://maps.google.com/?q=Vasai+West+Maharashtra',
+  address:{'@type':'PostalAddress',streetAddress:'Vasai East',addressLocality:'Vasai',addressRegion:'Maharashtra',postalCode:'401202',addressCountry:'IN'},
+  geo:{'@type':'GeoCoordinates',latitude:'19.3919',longitude:'72.8397'},hasMap:'https://maps.google.com/?q=Vasai+East+Maharashtra',
   areaServed:['Vasai','Virar','Nalasopara','Mira Road','Bhayandar','Mumbai','Thane','Navi Mumbai','Maharashtra','India'].map(n=>({'@type':'City',name:n})).concat([{'@type':'Country',name:'India'}]),
   openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'20:00'}],
   priceRange:'$$',sameAs:[SITE.ig,SITE.li],
@@ -135,7 +135,7 @@ function footerHTML(){
     </div>
     <div>
       <h3 class="mono faint">Areas &amp; industries</h3>
-      <ul class="mono">${li(AREAS.slice(0,3))}${li(INDUSTRIES.slice(0,3))}<li><a href="/services#areas">All areas &amp; industries</a></li></ul>
+      <ul class="mono">${li(AREAS.slice(0,3))}${li(INDUSTRIES.slice(0,3))}<li><a href="/services#areas">All areas &amp; industries</a></li><li><a href="/web-design-company-india">Serving all India</a></li></ul>
     </div>
     <div>
       <h3 class="mono faint">Contact</h3>
@@ -147,12 +147,12 @@ function footerHTML(){
         <li><a href="${SITE.wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
         <li><a href="${SITE.ig}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         <li><a href="${SITE.li}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li>Vasai West, Maharashtra</li>
+        <li>Vasai East, Maharashtra</li>
       </ul>
     </div>
   </div>
   <div class="foot-seo mono">
-    <p><strong style="color:var(--ink)">${SITE.name}</strong> · Vasai West, Maharashtra 401202 · <a href="tel:${SITE.phone}">${SITE.phoneDisp}</a> · <a href="mailto:${SITE.email}">${SITE.email}</a> · Mon–Sat 09:00–20:00</p>
+    <p><strong style="color:var(--ink)">${SITE.name}</strong> · Vasai East, Maharashtra 401202 · <a href="tel:${SITE.phone}">${SITE.phoneDisp}</a> · <a href="mailto:${SITE.email}">${SITE.email}</a> · Mon–Sat 09:00–20:00</p>
     <p>Web design agency serving Vasai, Virar, Mumbai, Thane, Navi Mumbai and Nalasopara. Custom website design, brand identity, UI/UX design and digital products for businesses across Maharashtra and worldwide.</p>
   </div>
   <div class="legal mono" style="border-top:1px solid var(--rule)">
@@ -216,7 +216,7 @@ const faqHTML=qa=>'<div class="faq">'+qa.map(q=>'<details><summary>'+q[0]+'</sum
 const ctaSection=(o={})=>sec({id:'start',stage:'Start',num:o.num||'06',name:'Start',tagline:'Tell us everything',cls:'cta-sec',body:`    <h2 class="big-cta rv">${em(o.h||'Ready to build something {{real}}?')}</h2>
     <p class="lede rv">We reply within 24 hours. No commitments.</p>
     <div class="actions rv"><a class="btn btn-primary" href="/contact" data-open-contact>Start a project →</a><a class="btn" href="/contact#estimate">Estimate the cost</a><a class="btn" href="${SITE.wa}" target="_blank" rel="noopener noreferrer">WhatsApp us</a><a class="btn" href="mailto:${SITE.email}">Email us</a></div>
-    <p class="cta-note mono">${SITE.phoneDisp} · ${SITE.email} · Vasai West, Maharashtra</p>`});
+    <p class="cta-note mono">${SITE.phoneDisp} · ${SITE.email} · Vasai East, Maharashtra</p>`});
 
 /* ---------------------------------------------------------------- full document */
 const ogSlug=p=>p==='/'?'home':p.replace(/^\//,'').replace(/\//g,'-');
@@ -268,7 +268,7 @@ function shell(o){
   const robots=o.noindex?'noindex, nofollow':'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   const og=o.noindex?'':`<meta property="og:type" content="${o.ogType||'website'}">
 <meta property="og:site_name" content="${SITE.name}">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="${o.ogLocale||'en_IN'}">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(o.ogTitle||title)}">
 <meta property="og:description" content="${esc(o.ogDesc||desc)}">
@@ -283,7 +283,7 @@ ${o.published&&o.ogType==='article'?'<meta property="article:published_time" con
 <meta name="twitter:image" content="${img}">
 `;
   return `<!doctype html>
-<html lang="en-IN">
+<html lang="${o.lang||'en-IN'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -293,10 +293,10 @@ ${o.keywords?'<meta name="keywords" content="'+esc(o.keywords)+'">\n':''}<meta n
 <meta name="robots" content="${robots}">
 <meta name="theme-color" content="#EFEDE8">
 <link rel="canonical" href="${url}">
-${o.noindex?'':'<link rel="alternate" hreflang="en-IN" href="'+url+'">\n<link rel="alternate" hreflang="x-default" href="'+url+'">\n'}<link rel="alternate" type="application/rss+xml" title="${SITE.name} blog" href="/feed.xml">
+${o.noindex?'':(o.alts?o.alts.map(a=>'<link rel="alternate" hreflang="'+a[0]+'" href="'+SITE.url+a[1]+'">\n').join(''):'<link rel="alternate" hreflang="en-IN" href="'+url+'">\n<link rel="alternate" hreflang="x-default" href="'+url+'">\n')}<link rel="alternate" type="application/rss+xml" title="${SITE.name} blog" href="/feed.xml">
 
 ${og}<meta name="geo.region" content="IN-MH">
-<meta name="geo.placename" content="Vasai West, Maharashtra">
+<meta name="geo.placename" content="Vasai East, Maharashtra">
 <meta name="geo.position" content="19.3919;72.8397">
 <meta name="ICBM" content="19.3919, 72.8397">
 
@@ -308,7 +308,7 @@ ${og}<meta name="geo.region" content="IN-MH">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="${SITE.fonts}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="${SITE.fonts}"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=${o.v}">
+${o.extraHead||''}<link rel="stylesheet" href="/assets/site.css?v=${o.v}">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('mop-wipe')){sessionStorage.removeItem('mop-wipe');document.documentElement.classList.add('wipe-in')}}catch(e){}</script>
 
 <script type="application/ld+json">${ld}</script>

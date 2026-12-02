@@ -2,7 +2,7 @@
 > Web design agency in Vasai and Mumbai. We build custom websites, brand identities, UI/UX designs and digital products — hand-coded from scratch, zero templates.
 
 ## About
-MadeOfPixels Studio is a web design agency based in Vasai West, Maharashtra, India. Founded by a team of engineers and designers, we serve businesses across Vasai, Virar, Mumbai, Thane, and Navi Mumbai. Every project is built from scratch — no WordPress themes, no page builders, no templates.
+MadeOfPixels Studio is a web design agency based in Vasai East, Maharashtra, India. Founded by a team of engineers and designers, we serve businesses across Vasai, Virar, Mumbai, Thane, and Navi Mumbai. Every project is built from scratch — no WordPress themes, no page builders, no templates.
 
 ## Services
 - Web Design & Development: Custom HTML/CSS/JS websites, React/Next.js apps, landing pages, CMS integration
@@ -11,7 +11,7 @@ MadeOfPixels Studio is a web design agency based in Vasai West, Maharashtra, Ind
 - Graphic Design: Posters, social media kits, packaging, motion design
 
 ## Location
-Vasai West, Maharashtra 401202, India
+Vasai East, Maharashtra 401202, India
 Serving: Vasai, Virar, Nalasopara, Mira Road, Mumbai, Thane, Navi Mumbai
 
 ## Contact

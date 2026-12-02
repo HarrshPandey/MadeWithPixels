@@ -2,6 +2,7 @@
 const fs=require('fs'), path=require('path');
 const L=require('./lib');
 const P2=require('./pages2');
+const IDATA=require('./india-data');
 const {SITE,esc,em,strip,unent,SERVICES,PROJECTS,HOME_FAQ,AREAS,SERVICE_PAGES,INDUSTRIES,sec,pageHero,faqHTML,ctaSection,formHTML,li,crumbList,faqNode,pageNode}=L;
 
 const renumber=h=>{ let n=0; return h.replace(/<div class="bar mono"><span>\d\d \/ /g,()=>'<div class="bar mono"><span>'+String(++n).padStart(2,'0')+' / '); };
@@ -162,13 +163,13 @@ ${sec({id:'blog',stage:'Blog',num:'00',name:'Blog',tagline:'Latest articles',bod
 ${sec({id:'faq',stage:'FAQ',num:'05',name:'FAQ',tagline:'Common questions',body:`    <h2 class="h2 rv">Got {{questions}}?</h2>
     <div class="rv">${faqHTML(HOME_FAQ)}</div>`})}
 ${sec({id:'areas',stage:'Areas',num:'06',name:'Areas',tagline:'Where we work',body:`    <h2 class="h2 rv">Local team. Global {{quality}}.</h2>
-    <p class="lede rv" style="margin-top:24px">Based in Vasai West. Building for Vasai, Virar, Mumbai, Thane, Nalasopara, Mira Road and clients across India and the world.</p>
-    ${linkGrid(AREAS.concat(SERVICE_PAGES).map(a=>[a[0],a[1],'MadeOfPixels Studio']).concat([['/services#areas','All areas we serve','Vasai, Mumbai, Thane and more']]))}`})}
+    <p class="lede rv" style="margin-top:24px">Based in Vasai East. Building for Vasai, Virar, Mumbai, Thane, Nalasopara, Mira Road and clients across India and the world.</p>
+    ${linkGrid(AREAS.concat(SERVICE_PAGES).map(a=>[a[0],a[1],'MadeOfPixels Studio']).concat([['/web-design-company-india','Web design across India','12 states, 26 cities'],['/services#areas','All areas we serve','Vasai, Mumbai, Thane and more']]))}`})}
 ${ctaSection({num:'07'})}`;
   const title='Web Design Agency in Vasai & Mumbai | MadeOfPixels Studio';
   const desc='Top web design agency in Vasai & Mumbai. Custom websites, branding & UI/UX design — hand-coded, pixel-perfect, built to convert. Free quote in 24hrs.';
   return {path:'/',file:'index.html',opts:{path:'/',title,desc,nav:'home',body:renumber(body),v,
-    keywords:'web design agency in Vasai, website developer in Vasai, web designer in Vasai, web designer in Mumbai, website developer in Mumbai, branding agency in Vasai, UI UX design in Mumbai, web designer near me, web design agency Vasai West, custom website development Mumbai, digital agency Vasai, graphic design Mumbai',
+    keywords:'web design agency in Vasai, website developer in Vasai, web designer in Vasai, web designer in Mumbai, website developer in Mumbai, branding agency in Vasai, UI UX design in Mumbai, web designer near me, web design agency Vasai East, custom website development Mumbai, digital agency Vasai, graphic design Mumbai',
     ogDesc:'Bold websites, brand identities, and digital products. We build pixel-perfect experiences that convert.',graph:[faqNode(HOME_FAQ)]}};
 }
 
@@ -184,7 +185,7 @@ function about(v){
     ['02 —','One studio. Full accountability.','You’re not bounced between a designer, a developer and an account manager. You work with us directly. Decisions move fast. Quality stays consistent.'],
     ['03 —','Bold is a strategy.','Safe design doesn’t win attention. We build websites that make people stop scrolling, not because they’re flashy, but because they’re right.']];
   const steps=[['Brief','1–2 days','We interrogate the brief. Your goals, your audience, your competitors, your gaps. No guessing. We build on facts.'],['Design','3–5 days','One strong concept. Not three mediocre options. We bring our recommendation and defend it. You refine it.'],['Build','2–4 weeks','Code goes down fast. You see progress in real time. Every screen, every interaction, every hover state, hand-crafted.'],['Launch','1–2 days','We deploy, test across devices and browsers, and hand you a site that works. Then we stick around to make sure it stays that way.']];
-  const body=`${pageHero({crumbs,tag:'About the studio',h1:'We build {{loud}}.',sub:'Not a template shop. Not a theme reseller. MadeOfPixels Studio is a web design agency in Vasai West, Maharashtra, building custom digital experiences for brands that refuse to look like everyone else.',actions:'<a class="btn btn-primary" href="/contact" data-open-contact>Start a project →</a><a class="btn" href="/projects">See the work</a>'})}
+  const body=`${pageHero({crumbs,tag:'About the studio',h1:'We build {{loud}}.',sub:'Not a template shop. Not a theme reseller. MadeOfPixels Studio is a web design agency in Vasai East, Maharashtra, building custom digital experiences for brands that refuse to look like everyone else.',actions:'<a class="btn btn-primary" href="/contact" data-open-contact>Start a project →</a><a class="btn" href="/projects">See the work</a>'})}
 ${sec({id:'studio',stage:'Studio',num:'01',name:'Who we are',tagline:'Established 2025',body:`
     <h2 class="h2 rv">Every project starts with a blank {{canvas}}.</h2>
     <div class="split">
@@ -192,7 +193,7 @@ ${sec({id:'studio',stage:'Studio',num:'01',name:'Who we are',tagline:'Establishe
       <div class="stats-row rv"><div class="stat-box"><div class="stat-num">10+</div><div class="stat-label">Projects delivered</div></div><div class="stat-box"><div class="stat-num">0</div><div class="stat-label">Templates used</div></div><div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Custom code</div></div><div class="stat-box"><div class="stat-num">24hr</div><div class="stat-label">Quote turnaround</div></div></div></div>
       <dl class="facts rv">
         <div><dt>Studio</dt><dd>${SITE.name}</dd></div><div><dt>Established</dt><dd>2025</dd></div>
-        <div><dt>Based in</dt><dd>Vasai West, Maharashtra</dd></div><div><dt>Serving</dt><dd>India &amp; Global</dd></div>
+        <div><dt>Based in</dt><dd>Vasai East, Maharashtra</dd></div><div><dt>Serving</dt><dd>India &amp; Global</dd></div>
         <div><dt>Hours</dt><dd>Mon–Sat · 09:00–20:00</dd></div><div><dt>Email</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="${SITE.wa}" target="_blank" rel="noopener noreferrer">${SITE.phoneDisp}</a></dd></div>
       </dl>
@@ -211,8 +212,8 @@ ${sec({id:'process',stage:'Process',num:'05',name:'Process',tagline:'How it gets
     <div class="cells c4 rv">${steps.map((x,i)=>'<article class="cell-i"><span class="n mono">0'+(i+1)+' — '+x[1]+'</span><div><h3>'+x[0]+'</h3><p>'+x[2]+'</p></div>'+stepper(i+1)+'</article>').join('')}</div>`})}
 ${ctaSection({num:'06'})}`;
   return {path:'/about',file:'about.html',opts:{path:'/about',title:'About MadeOfPixels | Web Design Agency, Vasai & Mumbai',
-    desc:'MadeOfPixels Studio is a Vasai West web design agency building hand-coded, zero-template websites. Meet the studio, our principles, our process and 10+ delivered projects.',
-    nav:'about',body,crumbs,pageType:'AboutPage',v,keywords:'about MadeOfPixels Studio, web design agency Vasai West, custom web design studio Mumbai, hand-coded websites, zero templates'}};
+    desc:'MadeOfPixels Studio is a Vasai East web design agency building hand-coded, zero-template websites. Meet the studio, our principles, our process and 10+ delivered projects.',
+    nav:'about',body,crumbs,pageType:'AboutPage',v,keywords:'about MadeOfPixels Studio, web design agency Vasai East, custom web design studio Mumbai, hand-coded websites, zero templates'}};
 }
 
 /* ---------------------------------------------------------------- services */
@@ -230,8 +231,8 @@ ${sec({id:'what',stage:'Services',num:'01',name:'Services',tagline:'What we buil
     <div class="svc-rows">${rows}</div>`})}
 ${sec({id:'areas',stage:'Areas',num:'02',name:'Areas',tagline:'Where we work',body:`
     <h2 class="h2 rv">Serving Vasai, Mumbai and {{beyond}}.</h2>
-    <p class="lede rv" style="margin-top:24px">We’re based in Vasai West and serve Virar, Nalasopara, Mira Road, Mumbai, Thane, Navi Mumbai, and clients across India remotely.</p>
-    ${linkGrid(AREAS.concat(L.LOCATIONS.map(l=>['/'+l.slug,'Web design in '+l.name])).map(a=>[a[0],a[1],'Local web design']))}`})}
+    <p class="lede rv" style="margin-top:24px">We’re based in Vasai East and serve Virar, Nalasopara, Mira Road, Mumbai, Thane, Navi Mumbai, and clients across India remotely.</p>
+    ${linkGrid([['/web-design-company-india','Web design across India','All states']].concat(IDATA.STATES.map(st=>['/web-design-company-'+st.slug,'Web design in '+st.name,'State overview'])).concat(AREAS.concat(L.LOCATIONS.map(l=>['/'+l.slug,'Web design in '+l.name])).map(a=>[a[0],a[1],'Local web design'])))}`})}
 ${sec({id:'industries',stage:'Industries',num:'03',name:'Industries',tagline:'Who we build for',body:`
     <h2 class="h2 rv">Websites that fit your {{industry}}.</h2>
     ${linkGrid(SERVICE_PAGES.map(a=>[a[0],a[1],'Service']).concat(INDUSTRIES.map(a=>[a[0],a[1],'Industry'])))}`})}
@@ -277,7 +278,7 @@ ${sec({id:'enquiry',stage:'Enquiry',num:'02',name:'Enquiry',tagline:'Tell us eve
         <div class="row mono"><span>Email</span><a href="mailto:${SITE.email}">${SITE.email}</a></div>
         <div class="row mono"><span>WhatsApp</span><a href="${SITE.wa}" target="_blank" rel="noopener noreferrer">${SITE.phoneDisp}</a></div>
         <div class="row mono"><span>Phone</span><a href="tel:${SITE.phone2}">${SITE.phone2Disp}</a></div>
-        <div class="row mono"><span>City</span><a href="https://maps.google.com/?q=Vasai+West+Maharashtra" target="_blank" rel="noopener noreferrer">Vasai West, Maharashtra 401202</a></div>
+        <div class="row mono"><span>City</span><a href="https://maps.google.com/?q=Vasai+East+Maharashtra" target="_blank" rel="noopener noreferrer">Vasai East, Maharashtra 401202</a></div>
         <div class="row mono"><span>Hours</span><span>Mon–Sat · 09:00–20:00</span></div>
         <div class="row mono"><span>Instagram</span><a href="${SITE.ig}" target="_blank" rel="noopener noreferrer">@madeofpixelsstudio</a></div>
         <div class="row mono"><span>LinkedIn</span><a href="${SITE.li}" target="_blank" rel="noopener noreferrer">MadeOfPixels</a></div>
@@ -289,7 +290,7 @@ ${sec({id:'faq',stage:'FAQ',num:'03',name:'FAQ',tagline:'Common questions',body:
     <div class="rv">${faqHTML(faq)}</div>`})}`;
   const faqLd=faqNode(faq);
   return {path:'/contact',file:'contact.html',opts:{path:'/contact',title:'Contact MadeOfPixels | Free Website Quote in 24 Hours',
-    desc:'Get a free website quote within 24 hours. Contact MadeOfPixels Studio in Vasai West by email, WhatsApp or phone, or send your brief through the form.',
+    desc:'Get a free website quote within 24 hours. Contact MadeOfPixels Studio in Vasai East by email, WhatsApp or phone, or send your brief through the form.',
     nav:'contact',body,crumbs,pageType:'ContactPage',v,graph:[faqLd],keywords:'contact web design agency Vasai, free website quote Mumbai, web designer near me, hire website developer Vasai'}};
 }
 
