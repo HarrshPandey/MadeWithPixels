@@ -278,7 +278,7 @@ ${sec({id:'enquiry',stage:'Enquiry',num:'02',name:'Enquiry',tagline:'Tell us eve
         <div class="row mono"><span>Email</span><a href="mailto:${SITE.email}">${SITE.email}</a></div>
         <div class="row mono"><span>WhatsApp</span><a href="${SITE.wa}" target="_blank" rel="noopener noreferrer">${SITE.phoneDisp}</a></div>
         <div class="row mono"><span>Phone</span><a href="tel:${SITE.phone2}">${SITE.phone2Disp}</a></div>
-        <div class="row mono"><span>City</span><a href="https://maps.google.com/?q=Vasai+East+Maharashtra" target="_blank" rel="noopener noreferrer">Vasai East, Maharashtra 401202</a></div>
+        <div class="row mono"><span>City</span><a href="https://maps.google.com/?q=Vasai+East+Maharashtra" target="_blank" rel="noopener noreferrer">Vasai East, Maharashtra 401208</a></div>
         <div class="row mono"><span>Hours</span><span>Mon–Sat · 09:00–20:00</span></div>
         <div class="row mono"><span>Instagram</span><a href="${SITE.ig}" target="_blank" rel="noopener noreferrer">@madeofpixelsstudio</a></div>
         <div class="row mono"><span>LinkedIn</span><a href="${SITE.li}" target="_blank" rel="noopener noreferrer">MadeOfPixels</a></div>

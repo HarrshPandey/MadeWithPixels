@@ -77,7 +77,7 @@ const BUSINESS={
   image:SITE.ogImage,slogan:'Bold by design. Built from scratch.',
   description:'MadeOfPixels Studio is a web design agency in Vasai East and Mumbai building custom websites, brand identities, UI/UX design and web apps from scratch. Zero templates.',
   foundingDate:SITE.founded,email:SITE.email,telephone:SITE.phone,
-  address:{'@type':'PostalAddress',streetAddress:'Vasai East',addressLocality:'Vasai',addressRegion:'Maharashtra',postalCode:'401202',addressCountry:'IN'},
+  address:{'@type':'PostalAddress',streetAddress:'Vasai East',addressLocality:'Vasai',addressRegion:'Maharashtra',postalCode:'401208',addressCountry:'IN'},
   geo:{'@type':'GeoCoordinates',latitude:'19.3919',longitude:'72.8397'},hasMap:'https://maps.google.com/?q=Vasai+East+Maharashtra',
   areaServed:['Vasai','Virar','Nalasopara','Mira Road','Bhayandar','Mumbai','Thane','Navi Mumbai','Maharashtra','India'].map(n=>({'@type':'City',name:n})).concat([{'@type':'Country',name:'India'}]),
   openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'09:00',closes:'20:00'}],
@@ -152,7 +152,7 @@ function footerHTML(){
     </div>
   </div>
   <div class="foot-seo mono">
-    <p><strong style="color:var(--ink)">${SITE.name}</strong> · Vasai East, Maharashtra 401202 · <a href="tel:${SITE.phone}">${SITE.phoneDisp}</a> · <a href="mailto:${SITE.email}">${SITE.email}</a> · Mon–Sat 09:00–20:00</p>
+    <p><strong style="color:var(--ink)">${SITE.name}</strong> · Vasai East, Maharashtra 401208 · <a href="tel:${SITE.phone}">${SITE.phoneDisp}</a> · <a href="mailto:${SITE.email}">${SITE.email}</a> · Mon–Sat 09:00–20:00</p>
     <p>Web design agency serving Vasai, Virar, Mumbai, Thane, Navi Mumbai and Nalasopara. Custom website design, brand identity, UI/UX design and digital products for businesses across Maharashtra and worldwide.</p>
   </div>
   <div class="legal mono" style="border-top:1px solid var(--rule)">
